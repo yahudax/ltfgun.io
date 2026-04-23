@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profesyonel Yönetim Paneli</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">PROJE ADI</div>
+        <ul class="nav-links">
+            <li><a href="#" onclick="tabDegistir('ana-sayfa')">Ana Sayfa</a></li>
+            <li><a href="#" onclick="tabDegistir('donate')">Donate</a></li>
+            <li><a href="#" onclick="tabDegistir('sikayet-et')">Şikayet Et</a></li>
+            <li><a href="https://discord.gg/9fEf3wWbcb" target="_blank" class="discord-link">Discord</a></li>
+            <li id="admin-tab" class="hidden"><a href="#" onclick="tabDegistir('admin-panel')">Admin Paneli</a></li>
+        </ul>
+        <div class="auth-area">
+            <button id="login-btn" onclick="adminGiris()">Admin Girişi</button>
+            <div id="user-info" class="hidden">
+                <span id="admin-name"></span>
+                <img id="admin-pp" src="" alt="">
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <section id="ana-sayfa" class="tab-content active">
+            <div class="hero">
+                <h1>Sitemize Hoş Geldiniz</h1>
+                <p>Burada projelerimiz hakkında bilgi alabilirsiniz.</p>
+            </div>
+        </section>
+
+        <section id="donate" class="tab-content">
+            <h2>Market & Bağış</h2>
+            <div id="urun-listesi" class="market-grid">
+                </div>
+        </section>
+
+        <section id="sikayet-et" class="tab-content">
+            <h2>Yetkili Şikayet Formu</h2>
+            <div class="form-container">
+                <input type="text" id="sh-isim" placeholder="Discord Kullanıcı Adınız">
+                <textarea id="sh-mesaj" placeholder="Şikayetinizi detaylıca yazın..."></textarea>
+                <button onclick="sikayetKaydet()">Şikayeti Gönder</button>
+            </div>
+        </section>
+
+        <section id="admin-panel" class="tab-content">
+            <h2>Gelen Şikayetler (Yalnızca Yetkililer)</h2>
+            <div id="sikayet-listesi">
+                </div>
+            <button class="clear-btn" onclick="sikayetleriTemizle()">Tümünü Sil</button>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
